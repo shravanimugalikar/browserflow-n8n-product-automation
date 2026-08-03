@@ -1,0 +1,237 @@
+{
+  "name": "Browserflow Product Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "saucedemo-products",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "dec11361-192c-4875-b7aa-3c1fc68db57b",
+      "name": "Browserflow Product Webhook",
+      "webhookId": "6ae119c1-e061-4620-85b2-0846029a2c8e"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2e3bfcc1-0ed0-4d04-a911-186924f4cc23",
+              "name": "Product Name",
+              "value": "={{$json.body.product_name}}",
+              "type": "string"
+            },
+            {
+              "id": "d070938a-8c82-44fa-977a-b3c9ad98e42d",
+              "name": "Product Price",
+              "value": "={{$json.body.product_price}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "e2e29468-f86d-414c-a72d-4047c2002abe",
+      "name": "Format Product Data"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1RM5E1z3pcWtBIyxvjkQFvuQ77R1lTOYkv-tgAmJaKAY",
+          "mode": "list",
+          "cachedResultName": "SauceDemo Products",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RM5E1z3pcWtBIyxvjkQFvuQ77R1lTOYkv-tgAmJaKAY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RM5E1z3pcWtBIyxvjkQFvuQ77R1lTOYkv-tgAmJaKAY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Product Name": "={{ $json['Product Name'] }}",
+            "Product Price": "={{ $json['Product Price'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Product Name",
+              "displayName": "Product Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product Price",
+              "displayName": "Product Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "52b544ef-f8b5-4dd6-b0f6-046ffe36e7d2",
+      "name": "Store Products in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "6ryhGbbAL8GEmFMu",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0xxxxxxxxx",
+          "mode": "id"
+        },
+        "text": "✅ Product added to Google Sheet",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        624,
+        0
+      ],
+      "id": "8ec8ce1d-54b8-4e46-9c36-9f6767da8a76",
+      "name": "Send Slack Notification",
+      "webhookId": "48e9c293-1040-4cdd-9e67-6fccc6cea839",
+      "credentials": {
+        "slackApi": {
+          "id": "OQwjgNsytSM1LcUa",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Browserflow Product Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "decided-database-lessons-nation.trycloudflare.com",
+            "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
+            "content-length": "86",
+            "accept": "*/*",
+            "accept-encoding": "gzip",
+            "accept-language": "en-US,en;q=0.9,hi;q=0.8",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "2409:40c2:4023:e163:68bb:1fc:cf4c:946c",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "IN",
+            "cf-ray": "a255a18a09583460-HYD",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-warp-tag-id": "2387ce97-1dc6-4995-9805-b9810165e19c",
+            "cf-worker": "trycloudflare.com",
+            "connection": "keep-alive",
+            "content-type": "application/json",
+            "origin": "chrome-extension://hfjnppljknigdnnpocjjgdcfmnodoafe",
+            "priority": "u=1, i",
+            "sec-ch-ua": "\"Not;A=Brand\";v=\"8\", \"Chromium\";v=\"150\", \"Google Chrome\";v=\"150\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "none",
+            "sec-fetch-storage-access": "active",
+            "x-forwarded-for": "2409:40c2:4023:e163:68bb:1fc:cf4c:946c",
+            "x-forwarded-proto": "https"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "product_name": "Test.allTheThings() T-Shirt (Red)",
+            "product_price": "$15.99"
+          },
+          "webhookUrl": "https://documents-red-reminder-lobby.trycloudflare.com/webhook/saucedemo-products",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Browserflow Product Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Product Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Product Data": {
+      "main": [
+        [
+          {
+            "node": "Store Products in Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Products in Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "bc3f0f0d-65de-43a5-b92a-e84e705cee2b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d5ce5b81d2350b480a22dbdf320d33820eaa7410fa8c4485d6410a35de1161f0"
+  },
+  "nodeGroups": [],
+  "id": "fj5gtiI8voRr08tC",
+  "tags": []
+}
