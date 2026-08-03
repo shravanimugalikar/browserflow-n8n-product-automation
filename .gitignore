@@ -1,0 +1,55 @@
+# Environment variables
+.env
+.env.*
+
+# Node modules
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+
+# Cloudflare Tunnel
+cloudflared.log
+
+# n8n database
+database.sqlite
+
+# Local credentials
+credentials.json
+service-account.json
+
+# Google credentials
+google-credentials.json
+
+# Slack credentials
+slack-credentials.json
+
+# API Keys
+apikeys.txt
+secret.txt
+
+# Python
+__pycache__/
+*.pyc
