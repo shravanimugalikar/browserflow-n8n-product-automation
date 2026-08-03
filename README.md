@@ -24,32 +24,43 @@ The automation performs the following tasks:
 
 ## Architecture
 
+```text
+                   +----------------------+
+                   |      Browserflow     |
+                   |----------------------|
+                   | • Visit SauceDemo    |
+                   | • Login              |
+                   | • Wait for Page      |
+                   | • Loop Products      |
+                   | • Extract Data       |
+                   +----------+-----------+
+                              |
+                              | HTTP POST
+                              |
+                              ▼
+                 +----------------------------+
+                 |    Cloudflare Tunnel       |
+                 +-------------+--------------+
+                               |
+                               ▼
+                    +-----------------------+
+                    |         n8n           |
+                    |-----------------------|
+                    | Browserflow Webhook   |
+                    | Format Product Data   |
+                    | Google Sheets         |
+                    | Slack Notification    |
+                    +------+----------------+
+                           |
+             +-------------+-------------+
+             |                           |
+             ▼                           ▼
+   +-------------------+        +------------------+
+   |   Google Sheets   |        |      Slack       |
+   | Product Database  |        | Notification     |
+   +-------------------+        +------------------+
 ```
-                 Browserflow
-                      │
-                      │
-          Login to SauceDemo
-                      │
-                      ▼
-            Loop Through Products
-                      │
-                      ▼
-          Extract Product Information
-                      │
-                      ▼
-             HTTP POST Webhook
-                      │
-                      ▼
-                    n8n
-                      │
-              Edit Fields Node
-                      │
-                      ▼
-              Google Sheets
-                      │
-                      ▼
-              Slack Notification
-```
+
 
 ---
 
@@ -103,18 +114,28 @@ The Browserflow automation performs the following sequence:
 
 ## n8n Workflow
 
+```text
+Browserflow Product Webhook
+             │
+             ▼
+     Format Product Data
+             │
+             ▼
+Store Products in Google Sheets
+             │
+             ▼
+   Send Slack Notification
 ```
-Webhook
-      │
-      ▼
-Edit Fields
-      │
-      ▼
-Google Sheets
-      │
-      ▼
-Slack
-```
+
+### Workflow Description
+
+| Node | Purpose |
+|------|---------|
+| **Browserflow Product Webhook** | Receives product data sent from Browserflow |
+| **Format Product Data** | Organizes incoming product name and price |
+| **Store Products in Google Sheets** | Appends each product as a new row |
+| **Send Slack Notification** | Sends a confirmation message after successful processing |
+
 
 ---
 
